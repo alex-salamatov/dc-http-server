@@ -6,4 +6,6 @@ import (
 
 func main() {
 	fmt.Println("Server app started")
+
+	RunHttpSrv()
 }
