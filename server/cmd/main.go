@@ -2,12 +2,10 @@ package main
 
 import (
 	"fmt"
-
-	"github.com/alex-salamatov/http_upload_download/pkg/upldownl"
 )
 
 func main() {
-	fmt.Println("Server for file download")
+	fmt.Println("Server app started")
 
-	upldownl.RunDownloadHttpSrv()
+	RunHttpSrv()
 }

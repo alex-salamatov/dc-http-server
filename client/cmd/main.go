@@ -1,18 +1,46 @@
 package main
 
 import (
-	"flag"
+	"bytes"
+	"encoding/json"
 	"fmt"
-
-	"github.com/alex-salamatov/http_upload_download/pkg/upldownl"
+	"net/http"
+	"os"
 )
 
+type StoreRequest struct {
+	Data string `json:"data"`
+}
+
 func main() {
-	fmt.Println("Client for file upload started at :8079")
+	if len(os.Args) < 2 {
+		fmt.Println("Usage: go run client.go <data>")
+		os.Exit(1)
+	}
 
-	uplfile := flag.String("file", "../../../media/Muscat.png", "file for upload")
-	flag.Parse()
+	data := os.Args[1]
 
-	upldownl.UploadFile(*uplfile)
-	// upldownl.UploadFile("../../../media/Muscat.png")
+	// making JSON
+	reqBody := StoreRequest{
+		Data: data,
+	}
+
+	jsonData, err := json.Marshal(reqBody)
+	if err != nil {
+		panic(err)
+	}
+
+	// making Post request
+	resp, err := http.Post(
+		"http://localhost:8080/store",
+		"application/json",
+		bytes.NewBuffer(jsonData),
+	)
+
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+
+	fmt.Println("Response status:", resp.Status)
 }
